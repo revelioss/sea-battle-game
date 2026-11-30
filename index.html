@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0b2744">
+  <title>Морской бой: Четыре капитана</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <button id="btn-mute" class="icon-btn" type="button" data-testid="btn-mute" title="Звук" aria-label="Звук">🔊</button>
+    <button id="btn-back" class="icon-btn hidden" type="button" data-testid="btn-back" title="Назад" aria-label="Назад">←</button>
+
+    <section id="screen-title" class="screen" data-testid="screen-title">
+      <div class="scrim"></div>
+      <div class="title-wrap">
+        <h1 class="game-title">МОРСКОЙ БОЙ</h1>
+        <p class="game-sub">Четыре капитана</p>
+        <div class="menu-btns">
+          <button class="btn" id="btn-play" data-testid="btn-play" type="button">Играть</button>
+          <button class="btn secondary hidden" id="btn-continue" data-testid="btn-continue" type="button">Продолжить</button>
+          <button class="btn ghost" id="btn-levels" data-testid="btn-levels" type="button">Выбор уровня</button>
+          <button class="btn ghost" id="btn-help" data-testid="btn-help" type="button">Как играть</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-captain" class="screen hidden" data-testid="screen-captain">
+      <div class="scrim"></div>
+      <div class="panel">
+        <h2>Выберите капитана</h2>
+        <div class="captain-grid" id="captain-grid"></div>
+      </div>
+    </section>
+
+    <section id="screen-story" class="screen hidden" data-testid="screen-story">
+      <div class="story-art"><img id="story-img" alt="Кадр истории"></div>
+      <div class="dialog">
+        <img id="dialog-portrait" class="dialog-portrait" alt="">
+        <div class="dialog-body">
+          <div id="dialog-name" class="dialog-name"></div>
+          <div id="dialog-text" class="dialog-text"></div>
+        </div>
+        <div class="dialog-actions">
+          <button class="btn ghost" id="btn-story-skip" data-testid="story-skip" type="button">Пропустить</button>
+          <button class="btn" id="btn-story-next" data-testid="story-next" type="button">Дальше</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-levels" class="screen hidden" data-testid="screen-levels">
+      <div class="scrim"></div>
+      <div class="panel">
+        <h2>Выбор уровня</h2>
+        <div class="level-grid" id="level-grid"></div>
+      </div>
+    </section>
+
+    <section id="screen-help" class="screen hidden" data-testid="screen-help">
+      <div class="scrim"></div>
+      <div class="panel">
+        <h2>Как играть</h2>
+        <ol class="help-list" id="help-list"></ol>
+        <div style="text-align:center;margin-top:8px">
+          <button class="btn" id="btn-help-ok" type="button">Понятно</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-place" class="screen hidden" data-testid="screen-place">
+      <div class="scrim"></div>
+      <div class="battle-shell">
+        <div class="hud">
+          <img id="place-face" class="hud-face" alt="">
+          <div class="hud-info">
+            <h3 id="place-title">Расстановка флота</h3>
+            <p id="place-hint">Нажмите на поле, чтобы поставить корабль. R — поворот.</p>
+          </div>
+          <div class="hud-actions">
+            <button class="btn secondary" id="btn-rotate" data-testid="btn-rotate" type="button">Повернуть</button>
+            <button class="btn ghost" id="btn-auto" data-testid="btn-auto" type="button">Авто</button>
+            <button class="btn ghost" id="btn-reset" data-testid="btn-reset" type="button">Сброс</button>
+            <button class="btn" id="btn-start" data-testid="btn-start" type="button" disabled>В бой!</button>
+          </div>
+        </div>
+        <div class="ship-dock" id="ship-dock"></div>
+        <div class="boards" style="flex-wrap:nowrap;justify-content:center">
+          <div class="board-col">
+            <h4>Ваш флот</h4>
+            <canvas id="canvas-place" data-testid="canvas-place" width="480" height="480"></canvas>
+          </div>
+        </div>
+        <div class="status" id="place-status"></div>
+      </div>
+    </section>
+
+    <section id="screen-battle" class="screen hidden" data-testid="screen-battle">
+      <div class="scrim"></div>
+      <div class="battle-shell">
+        <div class="hud">
+          <img id="battle-face" class="hud-face" alt="">
+          <div class="hud-info">
+            <h3 id="battle-title">Бой</h3>
+            <p id="battle-hint">Ваш ход. Стреляйте по полю врага.</p>
+          </div>
+          <div class="hud-actions">
+            <button class="btn ability-btn" id="btn-ability" data-testid="btn-ability" type="button">Умение</button>
+            <button class="btn secondary hidden" id="btn-torpedo-dir" data-testid="btn-torpedo-dir" type="button">Поворот ↻</button>
+          </div>
+        </div>
+        <div class="boss-bar-wrap" id="boss-bar-wrap">
+          <div class="boss-bar-head">
+            <img src="assets/portrait_kraken.jpg" alt="Капитан Кракен">
+            <span>Капитан Кракен</span>
+            <span id="boss-hp-label" style="margin-left:auto">10 / 10</span>
+          </div>
+          <div class="bar"><span id="boss-hp-bar"></span></div>
+        </div>
+        <div class="boards">
+          <div class="board-col">
+            <h4>Ваш флот</h4>
+            <canvas id="canvas-player" data-testid="canvas-player" width="480" height="480"></canvas>
+          </div>
+          <div class="board-col">
+            <h4 id="enemy-title">Флот врага</h4>
+            <canvas id="canvas-enemy" data-testid="canvas-enemy" width="480" height="480"></canvas>
+            <div class="fleet-legend" id="enemy-legend"></div>
+          </div>
+        </div>
+        <div class="status" id="battle-status">Ваш ход</div>
+      </div>
+    </section>
+
+    <section id="screen-result" class="screen hidden" data-testid="screen-result">
+      <div class="scrim"></div>
+      <div class="result-card">
+        <img id="result-img" alt="">
+        <h2 id="result-title">Победа!</h2>
+        <p id="result-text"></p>
+        <div class="menu-btns">
+          <button class="btn" id="btn-result-next" data-testid="btn-result-next" type="button">Дальше</button>
+          <button class="btn secondary" id="btn-result-retry" data-testid="btn-result-retry" type="button">Ещё раз</button>
+          <button class="btn ghost" id="btn-result-menu" data-testid="btn-result-menu" type="button">В меню</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" role="status"></div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
